@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Simulation Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --mechanical: #e67e22;
+            --electrical: #f1c40f;
+            --civil: #1abc9c;
+            --chemical: #9b59b6;
+            --computer: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--light);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--light);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .disciplines {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .card-content p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .simulations {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+        
+        .simulation-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            display: none;
+        }
+        
+        .simulation-container.active {
+            display: block;
+        }
+        
+        .simulation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .simulation-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        input[type="range"] {
+            width: 200px;
+        }
+        
+        input[type="number"] {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100px;
+        }
+        
+        select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 150px;
+        }
+        
+        .simulation-display {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .circuit {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+        
+        .beam {
+            width: 100%;
+            height: 20px;
+            background-color: #8B4513;
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .load {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .logic-gate {
+            width: 80px;
+            height: 80px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+            position: relative;
+        }
+        
+        .logic-input, .logic-output {
+            width: 20px;
+            height: 20px;
+            background-color: #aaa;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .logic-input {
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .logic-output {
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .simulation-results {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .result-item {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .simulation-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        
+        .simulation-tab {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .simulation-tab:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .simulation-tab.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .pump {
+            width: 80px;
+            height: 120px;
+            background-color: #7f8c8d;
+            position: relative;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        
+        .pump-cylinder {
+            width: 60px;
+            height: 100px;
+            background-color: #bdc3c7;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .pump-piston {
+            width: 100%;
+            height: 30px;
+            background-color: #e74c3c;
+            position: absolute;
+            bottom: 0;
+            transition: height 0.5s;
+        }
+        
+        .reaction-vessel {
+            width: 150px;
+            height: 150px;
+            background-color: #ecf0f1;
+            border: 3px solid #bdc3c7;
+            border-radius: 10px;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .chemical {
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            transition: height 0.5s;
+        }
+        
+        .chemical-a {
+            background-color: #3498db;
+            height: 50%;
+        }
+        
+        .chemical-b {
+            background-color: #e74c3c;
+            height: 30%;
+        }
+        
+        .chemical-product {
+            background-color: #9b59b6;
+            height: 0%;
+        }
+        
+        .truss {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+        
+        .truss-member {
+            position: absolute;
+            background-color: #7f8c8d;
+            transform-origin: 0 0;
+        }
+        
+        .truss-joint {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .simulation-controls {
+                flex-direction: column;
+            }
+            
+            input[type="range"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cogs"></i>
+                    <h1>Engineering Simulation Hub</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#disciplines">Disciplines</a></li>
+                        <li><a href="#simulations">Simulations</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Interactive Engineering Simulations</h2>
+            <p>Explore, experiment, and learn with our comprehensive collection of engineering simulations designed for students and educators.</p>
+            <a href="#simulations" class="btn">Try Simulations</a>
+            <a href="#disciplines" class="btn btn-secondary">Explore Disciplines</a>
+        </div>
+    </section>
+
+    <section class="disciplines" id="disciplines">
+        <div class="container">
+            <div class="section-title">
+                <h2>Engineering Disciplines</h2>
+            </div>
+            <div class="cards">
+                <div class="card" data-discipline="electrical">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Electrical Engineering</h3>
+                        <p>Explore circuit analysis, power systems, electronics, and electromagnetism through interactive simulations.</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="card" data-discipline="mechanical">
+                    <div class="card-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mechanical Engineering</h3>
+                        <p>Simulate thermodynamics, fluid mechanics, mechanics of materials, and machine design.</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="card" data-discipline="civil">
+                    <div class="card-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Civil Engineering</h3>
+                        <p>Analyze structures, materials, geotechnical systems, and transportation infrastructure.</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="card" data-discipline="chemical">
+                    <div class="card-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Chemical Engineering</h3>
+                        <p>Experiment with chemical reactions, process control, thermodynamics, and transport phenomena.</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+                <div class="card" data-discipline="computer">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Computer Engineering</h3>
+                        <p>Experiment with digital logic, computer architecture, networks, and embedded systems.</p>
+                        <a href="#" class="btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="simulations" id="simulations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive Simulations</h2>
+            </div>
+            
+            <div class="simulation-tabs">
+                <button class="simulation-tab active" data-tab="circuit">Circuit Analysis</button>
+                <button class="simulation-tab" data-tab="beam">Beam Load</button>
+                <button class="simulation-tab" data-tab="thermo">Thermodynamics</button>
+                <button class="simulation-tab" data-tab="fluid">Fluid Mechanics</button>
+                <button class="simulation-tab" data-tab="chemical">Chemical Reactor</button>
+                <button class="simulation-tab" data-tab="truss">Truss Analysis</button>
+                <button class="simulation-tab" data-tab="logic">Logic Gates</button>
+            </div>
+            
+            <!-- Circuit Analysis Simulation -->
+            <div class="simulation-container active" id="circuit-sim">
+                <div class="simulation-header">
+                    <h3>Circuit Analysis Simulator</h3>
+                    <button class="btn" id="reset-circuit">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="voltage">Voltage (V)</label>
+                        <input type="range" id="voltage" min="1" max="24" value="12">
+                        <span id="voltage-value">12 V</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="resistance">Resistance (Ω)</label>
+                        <input type="range" id="resistance" min="10" max="1000" value="100">
+                        <span id="resistance-value">100 Ω</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="circuit-type">Circuit Type</label>
+                        <select id="circuit-type">
+                            <option value="series">Series</option>
+                            <option value="parallel">Parallel</option>
+                            <option value="complex">Complex</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <div class="circuit">
+                        <svg width="100%" height="100%" viewBox="0 0 400 200">
+                            <!-- Battery -->
+                            <rect x="50" y="80" width="20" height="40" fill="#ddd" stroke="#333" stroke-width="2"/>
+                            <line x1="50" y1="80" x2="50" y2="120" stroke="#333" stroke-width="2"/>
+                            <line x1="70" y1="80" x2="70" y2="120" stroke="#333" stroke-width="2"/>
+                            <text x="40" y="140" fill="#333">V</text>
+                            
+                            <!-- Resistor -->
+                            <rect x="150" y="85" width="60" height="30" fill="#ddd" stroke="#333" stroke-width="2"/>
+                            <line x1="150" y1="100" x2="130" y2="100" stroke="#333" stroke-width="2"/>
+                            <line x1="210" y1="100" x2="230" y2="100" stroke="#333" stroke-width="2"/>
+                            <text x="160" y="140" fill="#333">R</text>
+                            
+                            <!-- Wires -->
+                            <path d="M70 100 L130 100" stroke="#333" stroke-width="2" fill="none"/>
+                            <path d="M230 100 L330 100" stroke="#333" stroke-width="2" fill="none"/>
+                            <path d="M330 100 L330 150 L50 150 L50 120" stroke="#333" stroke-width="2" fill="none"/>
+                            
+                            <!-- Current indicator -->
+                            <circle id="current-dot" cx="100" cy="100" r="5" fill="#e74c3c"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Current</div>
+                            <div class="result-value" id="current-value">0.12 A</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Power</div>
+                            <div class="result-value" id="power-value">1.44 W</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Resistance</div>
+                            <div class="result-value" id="resistance-display">100 Ω</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beam Load Simulation -->
+            <div class="simulation-container" id="beam-sim">
+                <div class="simulation-header">
+                    <h3>Beam Load Simulator</h3>
+                    <button class="btn" id="reset-beam">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="load-position">Load Position</label>
+                        <input type="range" id="load-position" min="10" max="90" value="50">
+                        <span id="position-value">50%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="load-magnitude">Load Magnitude (N)</label>
+                        <input type="range" id="load-magnitude" min="100" max="1000" value="500">
+                        <span id="magnitude-value">500 N</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="beam-type">Beam Type</label>
+                        <select id="beam-type">
+                            <option value="simply-supported">Simply Supported</option>
+                            <option value="cantilever">Cantilever</option>
+                            <option value="fixed">Fixed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <div class="beam">
+                        <div class="load" id="beam-load" style="left: 50%;"></div>
+                    </div>
+                    <canvas id="beam-diagram" width="600" height="200"></canvas>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Max Bending Moment</div>
+                            <div class="result-value" id="bending-moment">1250 N·m</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Reaction at Left</div>
+                            <div class="result-value" id="left-reaction">250 N</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Reaction at Right</div>
+                            <div class="result-value" id="right-reaction">250 N</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Thermodynamics Simulation -->
+            <div class="simulation-container" id="thermo-sim">
+                <div class="simulation-header">
+                    <h3>Thermodynamics: Ideal Gas Law</h3>
+                    <button class="btn" id="reset-thermo">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="pressure">Pressure (kPa)</label>
+                        <input type="range" id="pressure" min="50" max="500" value="101.3">
+                        <span id="pressure-value">101.3 kPa</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="volume">Volume (L)</label>
+                        <input type="range" id="volume" min="1" max="20" value="10">
+                        <span id="volume-value">10 L</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="temperature">Temperature (K)</label>
+                        <input type="range" id="temperature" min="200" max="500" value="273">
+                        <span id="temperature-value">273 K</span>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <div class="pump">
+                        <div class="pump-cylinder">
+                            <div class="pump-piston" id="piston" style="height: 30px;"></div>
+                        </div>
+                    </div>
+                    <canvas id="thermo-chart" width="400" height="200"></canvas>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Moles of Gas</div>
+                            <div class="result-value" id="moles-value">0.45 mol</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Internal Energy</div>
+                            <div class="result-value" id="energy-value">560 J</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Work Done</div>
+                            <div class="result-value" id="work-value">0 J</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fluid Mechanics Simulation -->
+            <div class="simulation-container" id="fluid-sim">
+                <div class="simulation-header">
+                    <h3>Fluid Mechanics: Bernoulli's Principle</h3>
+                    <button class="btn" id="reset-fluid">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="pipe-diameter">Pipe Diameter (cm)</label>
+                        <input type="range" id="pipe-diameter" min="5" max="20" value="10">
+                        <span id="diameter-value">10 cm</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="flow-rate">Flow Rate (L/s)</label>
+                        <input type="range" id="flow-rate" min="1" max="10" value="5">
+                        <span id="flow-value">5 L/s</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="fluid-density">Fluid Density (kg/m³)</label>
+                        <input type="range" id="fluid-density" min="500" max="2000" value="1000">
+                        <span id="density-value">1000 kg/m³</span>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <canvas id="pipe-diagram" width="600" height="300"></canvas>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Velocity</div>
+                            <div class="result-value" id="velocity-value">0.64 m/s</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Pressure</div>
+                            <div class="result-value" id="pressure-display">101.3 kPa</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Reynolds Number</div>
+                            <div class="result-value" id="reynolds-value">6400</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chemical Reactor Simulation -->
+            <div class="simulation-container" id="chemical-sim">
+                <div class="simulation-header">
+                    <h3>Chemical Reactor: Reaction Kinetics</h3>
+                    <button class="btn" id="reset-chemical">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="reactant-a">Reactant A Concentration (mol/L)</label>
+                        <input type="range" id="reactant-a" min="0.1" max="2.0" value="1.0" step="0.1">
+                        <span id="reactant-a-value">1.0 mol/L</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="reactant-b">Reactant B Concentration (mol/L)</label>
+                        <input type="range" id="reactant-b" min="0.1" max="2.0" value="0.5" step="0.1">
+                        <span id="reactant-b-value">0.5 mol/L</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="temperature-chem">Temperature (°C)</label>
+                        <input type="range" id="temperature-chem" min="20" max="100" value="25">
+                        <span id="temperature-chem-value">25 °C</span>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <div class="reaction-vessel">
+                        <div class="chemical chemical-a" id="chemical-a" style="height: 50%;"></div>
+                        <div class="chemical chemical-b" id="chemical-b" style="height: 30%;"></div>
+                        <div class="chemical chemical-product" id="chemical-product" style="height: 0%;"></div>
+                    </div>
+                    <canvas id="reaction-chart" width="400" height="200"></canvas>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Reaction Rate</div>
+                            <div class="result-value" id="reaction-rate">0.05 mol/L·s</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Conversion</div>
+                            <div class="result-value" id="conversion-value">0%</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Equilibrium Constant</div>
+                            <div class="result-value" id="equilibrium-value">2.5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Truss Analysis Simulation -->
+            <div class="simulation-container" id="truss-sim">
+                <div class="simulation-header">
+                    <h3>Truss Analysis: Structural Mechanics</h3>
+                    <button class="btn" id="reset-truss">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="truss-load">Load Magnitude (kN)</label>
+                        <input type="range" id="truss-load" min="10" max="100" value="50">
+                        <span id="truss-load-value">50 kN</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="truss-type">Truss Type</label>
+                        <select id="truss-type">
+                            <option value="warren">Warren Truss</option>
+                            <option value="pratt">Pratt Truss</option>
+                            <option value="howe">Howe Truss</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="material">Material</label>
+                        <select id="material">
+                            <option value="steel">Steel</option>
+                            <option value="aluminum">Aluminum</option>
+                            <option value="wood">Wood</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <canvas id="truss-canvas" width="600" height="300"></canvas>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Max Compression</div>
+                            <div class="result-value" id="compression-value">-35.4 kN</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Max Tension</div>
+                            <div class="result-value" id="tension-value">42.7 kN</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Safety Factor</div>
+                            <div class="result-value" id="safety-value">3.2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logic Gates Simulation -->
+            <div class="simulation-container" id="logic-sim">
+                <div class="simulation-header">
+                    <h3>Digital Logic: Logic Gates</h3>
+                    <button class="btn" id="reset-logic">Reset</button>
+                </div>
+                <div class="simulation-controls">
+                    <div class="control-group">
+                        <label for="input-a">Input A</label>
+                        <select id="input-a">
+                            <option value="0">0 (Low)</option>
+                            <option value="1">1 (High)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="input-b">Input B</label>
+                        <select id="input-b">
+                            <option value="0">0 (Low)</option>
+                            <option value="1">1 (High)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="gate-type">Gate Type</label>
+                        <select id="gate-type">
+                            <option value="and">AND Gate</option>
+                            <option value="or">OR Gate</option>
+                            <option value="xor">XOR Gate</option>
+                            <option value="nand">NAND Gate</option>
+                            <option value="nor">NOR Gate</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="simulation-display">
+                    <div class="logic-gate" id="gate-display">
+                        AND
+                        <div class="logic-input" id="input-a-display"></div>
+                        <div class="logic-input" id="input-b-display"></div>
+                        <div class="logic-output" id="output-display"></div>
+                    </div>
+                    <div id="truth-table">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid #ddd; padding: 8px;">A</th>
+                                    <th style="border: 1px solid #ddd; padding: 8px;">B</th>
+                                    <th style="border: 1px solid #ddd; padding: 8px;">Output</th>
+                                </tr>
+                            </thead>
+                            <tbody id="truth-table-body">
+                                <!-- Truth table will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="simulation-results">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-label">Input A</div>
+                            <div class="result-value" id="input-a-result">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Input B</div>
+                            <div class="result-value" id="input-b-result">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Output</div>
+                            <div class="result-value" id="output-result">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Engineering Simulation Hub</h3>
+                    <p>An interactive platform designed to help engineering students visualize and understand complex concepts through hands-on simulations.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#disciplines">Disciplines</a></li>
+                        <li><a href="#simulations">Simulations</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@engsimhub.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Engineering Blvd, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Engineering Simulation Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.simulation-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and containers
+                document.querySelectorAll('.simulation-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.simulation-container').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding simulation container
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-sim`).classList.add('active');
+            });
+        });
+
+        // Circuit Simulation
+        const voltageSlider = document.getElementById('voltage');
+        const resistanceSlider = document.getElementById('resistance');
+        const voltageValue = document.getElementById('voltage-value');
+        const resistanceValue = document.getElementById('resistance-value');
+        const currentValue = document.getElementById('current-value');
+        const powerValue = document.getElementById('power-value');
+        const resistanceDisplay = document.getElementById('resistance-display');
+        const currentDot = document.getElementById('current-dot');
+        const resetCircuitBtn = document.getElementById('reset-circuit');
+        const circuitType = document.getElementById('circuit-type');
+        
+        function updateCircuit() {
+            const voltage = parseFloat(voltageSlider.value);
+            const resistance = parseFloat(resistanceSlider.value);
+            const current = voltage / resistance;
+            const power = voltage * current;
+            
+            voltageValue.textContent = `${voltage} V`;
+            resistanceValue.textContent = `${resistance} Ω`;
+            resistanceDisplay.textContent = `${resistance} Ω`;
+            currentValue.textContent = `${current.toFixed(2)} A`;
+            powerValue.textContent = `${power.toFixed(2)} W`;
+            
+            // Animate current dot
+            const animationDuration = Math.max(500, 5000 / (current * 10));
+            currentDot.style.animation = `moveCurrent ${animationDuration}ms linear infinite`;
+        }
+        
+        // Define keyframes for current animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes moveCurrent {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(230px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        voltageSlider.addEventListener('input', updateCircuit);
+        resistanceSlider.addEventListener('input', updateCircuit);
+        circuitType.addEventListener('change', updateCircuit);
+        resetCircuitBtn.addEventListener('click', function() {
+            voltageSlider.value = 12;
+            resistanceSlider.value = 100;
+            circuitType.value = 'series';
+            updateCircuit();
+        });
+
+        // Beam Simulation
+        const loadPosition = document.getElementById('load-position');
+        const loadMagnitude = document.getElementById('load-magnitude');
+        const positionValue = document.getElementById('position-value');
+        const magnitudeValue = document.getElementById('magnitude-value');
+        const beamLoad = document.getElementById('beam-load');
+        const bendingMoment = document.getElementById('bending-moment');
+        const leftReaction = document.getElementById('left-reaction');
+        const rightReaction = document.getElementById('right-reaction');
+        const resetBeamBtn = document.getElementById('reset-beam');
+        const beamType = document.getElementById('beam-type');
+        const beamCanvas = document.getElementById('beam-diagram');
+        const beamCtx = beamCanvas.getContext('2d');
+        
+        function updateBeam() {
+            const position = parseFloat(loadPosition.value);
+            const magnitude = parseFloat(loadMagnitude.value);
+            
+            positionValue.textContent = `${position}%`;
+            magnitudeValue.textContent = `${magnitude} N`;
+            
+            beamLoad.style.left = `${position}%`;
+            
+            // Calculate reactions (simple beam with point load)
+            const beamLength = 100; // percentage
+            const leftReactionValue = magnitude * (100 - position) / 100;
+            const rightReactionValue = magnitude * position / 100;
+            const maxBendingMoment = (magnitude * position * (100 - position)) / 100;
+            
+            leftReaction.textContent = `${leftReactionValue.toFixed(0)} N`;
+            rightReaction.textContent = `${rightReactionValue.toFixed(0)} N`;
+            bendingMoment.textContent = `${maxBendingMoment.toFixed(0)} N·m`;
+            
+            // Draw beam diagram
+            drawBeamDiagram(position, magnitude, leftReactionValue, rightReactionValue);
+        }
+        
+        function drawBeamDiagram(position, magnitude, leftReaction, rightReaction) {
+            beamCtx.clearRect(0, 0, beamCanvas.width, beamCanvas.height);
+            
+            // Draw beam
+            beamCtx.strokeStyle = '#8B4513';
+            beamCtx.lineWidth = 10;
+            beamCtx.beginPath();
+            beamCtx.moveTo(50, 100);
+            beamCtx.lineTo(550, 100);
+            beamCtx.stroke();
+            
+            // Draw supports
+            beamCtx.fillStyle = '#7f8c8d';
+            beamCtx.fillRect(40, 80, 20, 20); // Left support
+            beamCtx.fillRect(540, 80, 20, 20); // Right support
+            
+            // Draw load
+            const loadX = 50 + (position / 100) * 500;
+            beamCtx.fillStyle = '#e74c3c';
+            beamCtx.beginPath();
+            beamCtx.arc(loadX, 70, 15, 0, Math.PI * 2);
+            beamCtx.fill();
+            
+            // Draw force arrow
+            beamCtx.strokeStyle = '#e74c3c';
+            beamCtx.lineWidth = 2;
+            beamCtx.beginPath();
+            beamCtx.moveTo(loadX, 70);
+            beamCtx.lineTo(loadX, 150);
+            beamCtx.stroke();
+            
+            // Draw arrowhead
+            beamCtx.beginPath();
+            beamCtx.moveTo(loadX, 150);
+            beamCtx.lineTo(loadX - 5, 140);
+            beamCtx.lineTo(loadX + 5, 140);
+            beamCtx.closePath();
+            beamCtx.fillStyle = '#e74c3c';
+            beamCtx.fill();
+            
+            // Label load
+            beamCtx.fillStyle = '#333';
+            beamCtx.font = '14px Arial';
+            beamCtx.fillText(`${magnitude} N`, loadX - 20, 160);
+        }
+        
+        loadPosition.addEventListener('input', updateBeam);
+        loadMagnitude.addEventListener('input', updateBeam);
+        beamType.addEventListener('change', updateBeam);
+        resetBeamBtn.addEventListener('click', function() {
+            loadPosition.value = 50;
+            loadMagnitude.value = 500;
+            beamType.value = 'simply-supported';
+            updateBeam();
+        });
+
+        // Thermodynamics Simulation
+        const pressureSlider = document.getElementById('pressure');
+        const volumeSlider = document.getElementById('volume');
+        const temperatureSlider = document.getElementById('temperature');
+        const pressureValue = document.getElementById('pressure-value');
+        const volumeValue = document.getElementById('volume-value');
+        const temperatureValue = document.getElementById('temperature-value');
+        const molesValue = document.getElementById('moles-value');
+        const energyValue = document.getElementById('energy-value');
+        const workValue = document.getElementById('work-value');
+        const piston = document.getElementById('piston');
+        const resetThermoBtn = document.getElementById('reset-thermo');
+        const thermoChartCanvas = document.getElementById('thermo-chart');
+        
+        // Initialize thermo chart
+        const thermoChart = new Chart(thermoChartCanvas, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                datasets: [{
+                    label: 'Pressure (kPa)',
+                    data: [101, 110, 105, 115, 120, 118, 125, 130, 128, 135],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: false,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+        
+        function updateThermo() {
+            const pressure = parseFloat(pressureSlider.value);
+            const volume = parseFloat(volumeSlider.value);
+            const temperature = parseFloat(temperatureSlider.value);
+            
+            pressureValue.textContent = `${pressure.toFixed(1)} kPa`;
+            volumeValue.textContent = `${volume} L`;
+            temperatureValue.textContent = `${temperature} K`;
+            
+            // Calculate values using ideal gas law: PV = nRT
+            const R = 8.314; // J/mol·K
+            const moles = (pressure * volume) / (R * temperature / 1000); // Convert kPa to Pa
+            const internalEnergy = (3/2) * moles * R * temperature;
+            
+            molesValue.textContent = `${moles.toFixed(2)} mol`;
+            energyValue.textContent = `${internalEnergy.toFixed(0)} J`;
+            
+            // Update piston position based on volume
+            const pistonHeight = (volume / 20) * 100;
+            piston.style.height = `${pistonHeight}px`;
+            
+            // Update chart
+            thermoChart.data.datasets[0].data = [
+                pressure * 0.9, pressure * 0.95, pressure, 
+                pressure * 1.05, pressure * 1.1, pressure * 1.05,
+                pressure * 1.15, pressure * 1.2, pressure * 1.15, pressure * 1.25
+            ];
+            thermoChart.update();
+        }
+        
+        pressureSlider.addEventListener('input', updateThermo);
+        volumeSlider.addEventListener('input', updateThermo);
+        temperatureSlider.addEventListener('input', updateThermo);
+        resetThermoBtn.addEventListener('click', function() {
+            pressureSlider.value = 101.3;
+            volumeSlider.value = 10;
+            temperatureSlider.value = 273;
+            updateThermo();
+        });
+
+        // Fluid Mechanics Simulation
+        const pipeDiameter = document.getElementById('pipe-diameter');
+        const flowRate = document.getElementById('flow-rate');
+        const fluidDensity = document.getElementById('fluid-density');
+        const diameterValue = document.getElementById('diameter-value');
+        const flowValue = document.getElementById('flow-value');
+        const densityValue = document.getElementById('density-value');
+        const velocityValue = document.getElementById('velocity-value');
+        const pressureDisplay = document.getElementById('pressure-display');
+        const reynoldsValue = document.getElementById('reynolds-value');
+        const resetFluidBtn = document.getElementById('reset-fluid');
+        const pipeCanvas = document.getElementById('pipe-diagram');
+        const pipeCtx = pipeCanvas.getContext('2d');
+        
+        function updateFluid() {
+            const diameter = parseFloat(pipeDiameter.value);
+            const flow = parseFloat(flowRate.value);
+            const density = parseFloat(fluidDensity.value);
+            
+            diameterValue.textContent = `${diameter} cm`;
+            flowValue.textContent = `${flow} L/s`;
+            densityValue.textContent = `${density} kg/m³`;
+            
+            // Calculate velocity: Q = A * v
+            const area = Math.PI * Math.pow(diameter / 100 / 2, 2); // Convert cm to m
+            const velocity = (flow / 1000) / area; // Convert L/s to m³/s
+            
+            // Calculate pressure using Bernoulli's principle (simplified)
+            const pressure = 101.3 - (0.5 * density * Math.pow(velocity, 2)) / 1000;
+            
+            // Calculate Reynolds number
+            const viscosity = 0.001; // Pa·s for water
+            const reynolds = (density * velocity * (diameter / 100)) / viscosity;
+            
+            velocityValue.textContent = `${velocity.toFixed(2)} m/s`;
+            pressureDisplay.textContent = `${pressure.toFixed(1)} kPa`;
+            reynoldsValue.textContent = `${reynolds.toFixed(0)}`;
+            
+            // Draw pipe diagram
+            drawPipeDiagram(diameter, velocity);
+        }
+        
+        function drawPipeDiagram(diameter, velocity) {
+            pipeCtx.clearRect(0, 0, pipeCanvas.width, pipeCanvas.height);
+            
+            // Draw pipe
+            const pipeWidth = diameter * 3; // Scale for visibility
+            const pipeY = 150;
+            
+            pipeCtx.fillStyle = '#bdc3c7';
+            pipeCtx.fillRect(50, pipeY - pipeWidth/2, 500, pipeWidth);
+            
+            // Draw fluid flow
+            pipeCtx.fillStyle = '#3498db';
+            
+            // Create flow lines with spacing based on velocity
+            const lineSpacing = Math.max(5, 30 - velocity * 10);
+            for (let i = 0; i < 500; i += lineSpacing) {
+                pipeCtx.beginPath();
+                pipeCtx.moveTo(50 + i, pipeY - pipeWidth/2 + 5);
+                pipeCtx.lineTo(50 + i, pipeY + pipeWidth/2 - 5);
+                pipeCtx.strokeStyle = '#2980b9';
+                pipeCtx.lineWidth = 1;
+                pipeCtx.stroke();
+            }
+            
+            // Draw velocity vectors
+            const arrowCount = 5;
+            for (let i = 0; i < arrowCount; i++) {
+                const x = 100 + (i * 100);
+                const arrowLength = velocity * 20;
+                
+                pipeCtx.strokeStyle = '#e74c3c';
+                pipeCtx.lineWidth = 2;
+                pipeCtx.beginPath();
+                pipeCtx.moveTo(x, pipeY);
+                pipeCtx.lineTo(x + arrowLength, pipeY);
+                pipeCtx.stroke();
+                
+                // Draw arrowhead
+                pipeCtx.beginPath();
+                pipeCtx.moveTo(x + arrowLength, pipeY);
+                pipeCtx.lineTo(x + arrowLength - 5, pipeY - 3);
+                pipeCtx.lineTo(x + arrowLength - 5, pipeY + 3);
+                pipeCtx.closePath();
+                pipeCtx.fillStyle = '#e74c3c';
+                pipeCtx.fill();
+            }
+            
+            // Label diameter
+            pipeCtx.fillStyle = '#333';
+            pipeCtx.font = '14px Arial';
+            pipeCtx.fillText(`Diameter: ${diameter} cm`, 250, pipeY - pipeWidth/2 - 10);
+        }
+        
+        pipeDiameter.addEventListener('input', updateFluid);
+        flowRate.addEventListener('input', updateFluid);
+        fluidDensity.addEventListener('input', updateFluid);
+        resetFluidBtn.addEventListener('click', function() {
+            pipeDiameter.value = 10;
+            flowRate.value = 5;
+            fluidDensity.value = 1000;
+            updateFluid();
+        });
+
+        // Chemical Reactor Simulation
+        const reactantA = document.getElementById('reactant-a');
+        const reactantB = document.getElementById('reactant-b');
+        const temperatureChem = document.getElementById('temperature-chem');
+        const reactantAValue = document.getElementById('reactant-a-value');
+        const reactantBValue = document.getElementById('reactant-b-value');
+        const temperatureChemValue = document.getElementById('temperature-chem-value');
+        const reactionRate = document.getElementById('reaction-rate');
+        const conversionValue = document.getElementById('conversion-value');
+        const equilibriumValue = document.getElementById('equilibrium-value');
+        const chemicalA = document.getElementById('chemical-a');
+        const chemicalB = document.getElementById('chemical-b');
+        const chemicalProduct = document.getElementById('chemical-product');
+        const resetChemicalBtn = document.getElementById('reset-chemical');
+        const reactionChartCanvas = document.getElementById('reaction-chart');
+        
+        // Initialize reaction chart
+        const reactionChart = new Chart(reactionChartCanvas, {
+            type: 'line',
+            data: {
+                labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                datasets: [
+                    {
+                        label: 'Reactant A',
+                        data: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2, 0.18],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        tension: 0.4,
+                        fill: false
+                    },
+                    {
+                        label: 'Reactant B',
+                        data: [0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.12, 0.1, 0.09],
+                        borderColor: '#e74c3c',
+                        backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                        tension: 0.4,
+                        fill: false
+                    },
+                    {
+                        label: 'Product',
+                        data: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.38, 0.4, 0.41],
+                        borderColor: '#9b59b6',
+                        backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                        tension: 0.4,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1.0
+                    }
+                }
+            }
+        });
+        
+        function updateChemical() {
+            const aConc = parseFloat(reactantA.value);
+            const bConc = parseFloat(reactantB.value);
+            const temp = parseFloat(temperatureChem.value);
+            
+            reactantAValue.textContent = `${aConc} mol/L`;
+            reactantBValue.textContent = `${bConc} mol/L`;
+            temperatureChemValue.textContent = `${temp} °C`;
+            
+            // Calculate reaction parameters
+            const rateConstant = 0.01 * Math.exp((temp - 25) / 10);
+            const reactionRateValue = rateConstant * aConc * bConc;
+            const conversion = (1 - Math.exp(-rateConstant * 5)) * 100;
+            const equilibrium = Math.exp(-(10000 / (8.314 * (temp + 273))) + 5);
+            
+            reactionRate.textContent = `${reactionRateValue.toFixed(3)} mol/L·s`;
+            conversionValue.textContent = `${conversion.toFixed(0)}%`;
+            equilibriumValue.textContent = `${equilibrium.toFixed(2)}`;
+            
+            // Update chemical levels
+            chemicalA.style.height = `${aConc * 50}%`;
+            chemicalB.style.height = `${bConc * 50}%`;
+            chemicalProduct.style.height = `${conversion / 2}%`;
+            
+            // Update chart
+            const timePoints = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            reactionChart.data.datasets[0].data = timePoints.map(t => aConc * Math.exp(-rateConstant * t));
+            reactionChart.data.datasets[1].data = timePoints.map(t => bConc * Math.exp(-rateConstant * t));
+            reactionChart.data.datasets[2].data = timePoints.map(t => (aConc + bConc) * (1 - Math.exp(-rateConstant * t)) / 2);
+            reactionChart.update();
+        }
+        
+        reactantA.addEventListener('input', updateChemical);
+        reactantB.addEventListener('input', updateChemical);
+        temperatureChem.addEventListener('input', updateChemical);
+        resetChemicalBtn.addEventListener('click', function() {
+            reactantA.value = 1.0;
+            reactantB.value = 0.5;
+            temperatureChem.value = 25;
+            updateChemical();
+        });
+
+        // Truss Analysis Simulation
+        const trussLoad = document.getElementById('truss-load');
+        const trussType = document.getElementById('truss-type');
+        const material = document.getElementById('material');
+        const trussLoadValue = document.getElementById('truss-load-value');
+        const compressionValue = document.getElementById('compression-value');
+        const tensionValue = document.getElementById('tension-value');
+        const safetyValue = document.getElementById('safety-value');
+        const resetTrussBtn = document.getElementById('reset-truss');
+        const trussCanvas = document.getElementById('truss-canvas');
+        const trussCtx = trussCanvas.getContext('2d');
+        
+        function updateTruss() {
+            const load = parseFloat(trussLoad.value);
+            const trussTypeValue = trussType.value;
+            const materialValue = material.value;
+            
+            trussLoadValue.textContent = `${load} kN`;
+            
+            // Calculate truss forces (simplified)
+            let maxCompression, maxTension, safetyFactor;
+            
+            if (trussTypeValue === 'warren') {
+                maxCompression = -load * 0.7;
+                maxTension = load * 0.85;
+            } else if (trussTypeValue === 'pratt') {
+                maxCompression = -load * 0.8;
+                maxTension = load * 0.9;
+            } else { // howe
+                maxCompression = -load * 0.75;
+                maxTension = load * 0.8;
+            }
+            
+            // Adjust for material
+            if (materialValue === 'steel') {
+                safetyFactor = 3.2;
+            } else if (materialValue === 'aluminum') {
+                safetyFactor = 2.5;
+            } else { // wood
+                safetyFactor = 2.0;
+            }
+            
+            compressionValue.textContent = `${maxCompression.toFixed(1)} kN`;
+            tensionValue.textContent = `${maxTension.toFixed(1)} kN`;
+            safetyValue.textContent = `${safetyFactor.toFixed(1)}`;
+            
+            // Draw truss
+            drawTruss(trussTypeValue, load);
+        }
+        
+        function drawTruss(type, load) {
+            trussCtx.clearRect(0, 0, trussCanvas.width, trussCanvas.height);
+            
+            // Common parameters
+            const startX = 100;
+            const endX = 500;
+            const topY = 100;
+            const bottomY = 200;
+            const height = bottomY - topY;
+            
+            // Draw supports
+            trussCtx.fillStyle = '#7f8c8d';
+            trussCtx.fillRect(startX - 10, bottomY, 20, 10); // Left support
+            trussCtx.fillRect(endX - 10, bottomY, 20, 10);   // Right support
+            
+            if (type === 'warren') {
+                // Warren truss - alternating triangles
+                const segments = 6;
+                const segmentWidth = (endX - startX) / segments;
+                
+                // Draw top and bottom chords
+                trussCtx.strokeStyle = '#e74c3c';
+                trussCtx.lineWidth = 3;
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, topY);
+                trussCtx.lineTo(endX, topY);
+                trussCtx.stroke();
+                
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, bottomY);
+                trussCtx.lineTo(endX, bottomY);
+                trussCtx.stroke();
+                
+                // Draw diagonals
+                for (let i = 0; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    
+                    if (i % 2 === 0) {
+                        // Diagonal down
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, topY);
+                        trussCtx.lineTo(x + segmentWidth, bottomY);
+                        trussCtx.stroke();
+                    } else {
+                        // Diagonal up
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, bottomY);
+                        trussCtx.lineTo(x + segmentWidth, topY);
+                        trussCtx.stroke();
+                    }
+                }
+                
+                // Draw verticals
+                for (let i = 1; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    trussCtx.beginPath();
+                    trussCtx.moveTo(x, topY);
+                    trussCtx.lineTo(x, bottomY);
+                    trussCtx.stroke();
+                }
+            } else if (type === 'pratt') {
+                // Pratt truss - verticals and diagonals
+                const segments = 6;
+                const segmentWidth = (endX - startX) / segments;
+                
+                // Draw top and bottom chords
+                trussCtx.strokeStyle = '#e74c3c';
+                trussCtx.lineWidth = 3;
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, topY);
+                trussCtx.lineTo(endX, topY);
+                trussCtx.stroke();
+                
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, bottomY);
+                trussCtx.lineTo(endX, bottomY);
+                trussCtx.stroke();
+                
+                // Draw verticals
+                for (let i = 1; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    trussCtx.beginPath();
+                    trussCtx.moveTo(x, topY);
+                    trussCtx.lineTo(x, bottomY);
+                    trussCtx.stroke();
+                }
+                
+                // Draw diagonals
+                for (let i = 0; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    
+                    if (i < segments / 2) {
+                        // Diagonal down from left
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, topY);
+                        trussCtx.lineTo(x + segmentWidth, bottomY);
+                        trussCtx.stroke();
+                    } else if (i > segments / 2) {
+                        // Diagonal up from right
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, bottomY);
+                        trussCtx.lineTo(x + segmentWidth, topY);
+                        trussCtx.stroke();
+                    }
+                }
+            } else {
+                // Howe truss - inverted Pratt
+                const segments = 6;
+                const segmentWidth = (endX - startX) / segments;
+                
+                // Draw top and bottom chords
+                trussCtx.strokeStyle = '#e74c3c';
+                trussCtx.lineWidth = 3;
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, topY);
+                trussCtx.lineTo(endX, topY);
+                trussCtx.stroke();
+                
+                trussCtx.beginPath();
+                trussCtx.moveTo(startX, bottomY);
+                trussCtx.lineTo(endX, bottomY);
+                trussCtx.stroke();
+                
+                // Draw verticals
+                for (let i = 1; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    trussCtx.beginPath();
+                    trussCtx.moveTo(x, topY);
+                    trussCtx.lineTo(x, bottomY);
+                    trussCtx.stroke();
+                }
+                
+                // Draw diagonals (inverted from Pratt)
+                for (let i = 0; i < segments; i++) {
+                    const x = startX + i * segmentWidth;
+                    
+                    if (i < segments / 2) {
+                        // Diagonal up from left
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, bottomY);
+                        trussCtx.lineTo(x + segmentWidth, topY);
+                        trussCtx.stroke();
+                    } else if (i > segments / 2) {
+                        // Diagonal down from right
+                        trussCtx.beginPath();
+                        trussCtx.moveTo(x, topY);
+                        trussCtx.lineTo(x + segmentWidth, bottomY);
+                        trussCtx.stroke();
+                    }
+                }
+            }
+            
+            // Draw load
+            const loadX = (startX + endX) / 2;
+            trussCtx.fillStyle = '#e74c3c';
+            trussCtx.beginPath();
+            trussCtx.arc(loadX, topY - 20, 15, 0, Math.PI * 2);
+            trussCtx.fill();
+            
+            // Draw force arrow
+            trussCtx.strokeStyle = '#e74c3c';
+            trussCtx.lineWidth = 2;
+            trussCtx.beginPath();
+            trussCtx.moveTo(loadX, topY - 20);
+            trussCtx.lineTo(loadX, topY - 60);
+            trussCtx.stroke();
+            
+            // Draw arrowhead
+            trussCtx.beginPath();
+            trussCtx.moveTo(loadX, topY - 60);
+            trussCtx.lineTo(loadX - 5, topY - 50);
+            trussCtx.lineTo(loadX + 5, topY - 50);
+            trussCtx.closePath();
+            trussCtx.fillStyle = '#e74c3c';
+            trussCtx.fill();
+            
+            // Label load
+            trussCtx.fillStyle = '#333';
+            trussCtx.font = '14px Arial';
+            trussCtx.fillText(`${load} kN`, loadX - 20, topY - 70);
+        }
+        
+        trussLoad.addEventListener('input', updateTruss);
+        trussType.addEventListener('change', updateTruss);
+        material.addEventListener('change', updateTruss);
+        resetTrussBtn.addEventListener('click', function() {
+            trussLoad.value = 50;
+            trussType.value = 'warren';
+            material.value = 'steel';
+            updateTruss();
+        });
+
+        // Logic Gates Simulation
+        const inputA = document.getElementById('input-a');
+        const inputB = document.getElementById('input-b');
+        const gateType = document.getElementById('gate-type');
+        const inputAResult = document.getElementById('input-a-result');
+        const inputBResult = document.getElementById('input-b-result');
+        const outputResult = document.getElementById('output-result');
+        const gateDisplay = document.getElementById('gate-display');
+        const inputADisplay = document.getElementById('input-a-display');
+        const inputBDisplay = document.getElementById('input-b-display');
+        const outputDisplay = document.getElementById('output-display');
+        const resetLogicBtn = document.getElementById('reset-logic');
+        const truthTableBody = document.getElementById('truth-table-body');
+        
+        function updateLogic() {
+            const a = parseInt(inputA.value);
+            const b = parseInt(inputB.value);
+            const gate = gateType.value;
+            
+            inputAResult.textContent = a;
+            inputBResult.textContent = b;
+            
+            // Calculate output based on gate type
+            let output;
+            switch(gate) {
+                case 'and':
+                    output = a && b;
+                    gateDisplay.textContent = 'AND';
+                    break;
+                case 'or':
+                    output = a || b;
+                    gateDisplay.textContent = 'OR';
+                    break;
+                case 'xor':
+                    output = a !== b ? 1 : 0;
+                    gateDisplay.textContent = 'XOR';
+                    break;
+                case 'nand':
+                    output = !(a && b) ? 1 : 0;
+                    gateDisplay.textContent = 'NAND';
+                    break;
+                case 'nor':
+                    output = !(a || b) ? 1 : 0;
+                    gateDisplay.textContent = 'NOR';
+                    break;
+            }
+            
+            outputResult.textContent = output;
+            
+            // Update display colors
+            inputADisplay.style.backgroundColor = a ? '#2ecc71' : '#e74c3c';
+            inputBDisplay.style.backgroundColor = b ? '#2ecc71' : '#e74c3c';
+            outputDisplay.style.backgroundColor = output ? '#2ecc71' : '#e74c3c';
+            
+            // Update truth table
+            updateTruthTable(gate);
+        }
+        
+        function updateTruthTable(gate) {
+            // Clear existing table
+            truthTableBody.innerHTML = '';
+            
+            // Generate truth table for the selected gate
+            const inputs = [
+                [0, 0],
+                [0, 1],
+                [1, 0],
+                [1, 1]
+            ];
+            
+            inputs.forEach(input => {
+                const [a, b] = input;
+                let output;
+                
+                switch(gate) {
+                    case 'and':
+                        output = a && b;
+                        break;
+                    case 'or':
+                        output = a || b;
+                        break;
+                    case 'xor':
+                        output = a !== b ? 1 : 0;
+                        break;
+                    case 'nand':
+                        output = !(a && b) ? 1 : 0;
+                        break;
+                    case 'nor':
+                        output = !(a || b) ? 1 : 0;
+                        break;
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${a}</td>
+                    <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${b}</td>
+                    <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">${output}</td>
+                `;
+                truthTableBody.appendChild(row);
+            });
+        }
+        
+        inputA.addEventListener('change', updateLogic);
+        inputB.addEventListener('change', updateLogic);
+        gateType.addEventListener('change', updateLogic);
+        resetLogicBtn.addEventListener('click', function() {
+            inputA.value = '0';
+            inputB.value = '0';
+            gateType.value = 'and';
+            updateLogic();
+        });
+
+        // Initialize all simulations
+        updateCircuit();
+        updateBeam();
+        updateThermo();
+        updateFluid();
+        updateChemical();
+        updateTruss();
+        updateLogic();
+    </script>
+</body>
+</html>
